@@ -8,19 +8,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Poki"
+            "value" : "小满助手"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poki"
+            "value" : "小满助手"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poki"
+            "value" : "小满助手"
           }
         }
       }

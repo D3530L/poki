@@ -389,14 +389,18 @@ enum Keychain {
 }
 
 extension RelayAddress {
-    /// The relay the person entered in Connect, kept across launches. Poki has no default relay.
+    /// Xiaoman Assistant preset: the owner's own relay, used until another address is saved in Connect.
+    /// Based on Poki (AGPL-3.0); see LICENSE and THIRD_PARTY_NOTICES.md.
+    static let presetDefault = RelayAddress("https://poki-relay.poki-yg.workers.dev")
+
+    /// The relay the person entered in Connect, kept across launches; the preset above when none is saved.
     static var saved: RelayAddress? {
         get { saved(in: .live) }
         set { setSaved(newValue, in: .live) }
     }
 
     static func saved(in storage: PokiStorage = .live) -> RelayAddress? {
-        storage.defaults.string(forKey: "relayAddress").flatMap { RelayAddress($0) }
+        storage.defaults.string(forKey: "relayAddress").flatMap { RelayAddress($0) } ?? presetDefault
     }
 
     static func setSaved(_ address: RelayAddress?, in storage: PokiStorage = .live) {
