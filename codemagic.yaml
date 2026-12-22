@@ -13,6 +13,8 @@ workflows:
       - name: PokiLauncher Rust
         script: |
           set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+          source "$HOME/.cargo/env"
           native/launcher/fetch-idevice.sh
           rustup update stable --no-self-update && rustup default stable
           rustup target add aarch64-apple-ios
