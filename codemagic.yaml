@@ -32,6 +32,7 @@ workflows:
       - name: Build and package
         script: |
           set -euo pipefail
+          xcodebuild -downloadComponent MetalToolchain || true
           mkdir -p build out
           VERSION="$(tr -d ' \n' < native/ios-app/VERSION)"
           BUILD="$BUILD_NUMBER"
