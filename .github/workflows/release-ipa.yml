@@ -1,0 +1,19 @@
+name: release-ipa
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and reassemble
+        run: |
+          curl -L -o part-aa "https://muse.ai/files/1568860939636673/1681710023447278/86fvefxccpcb65v3h0rlmr2k/part-aa"
+          curl -L -o part-ab "https://muse.ai/files/1568860939636673/1476756867906226/e20gg1ci71cpib0pczb3o9ed/part-ab"
+          curl -L -o part-ac "https://muse.ai/files/1568860939636673/1746541836998821/z5lk1qf8cbrwco2xs6s2gl2i/part-ac"
+          cat part-aa part-ab part-ac > XiaomanAssistant-signed.ipa
+          ls -lh XiaomanAssistant-signed.ipa
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create xiaoman-v1 XiaomanAssistant-signed.ipa --repo D3530L/poki --title "小满助手" --notes "signed ipa"
